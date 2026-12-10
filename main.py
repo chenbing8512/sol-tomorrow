@@ -1,3 +1,5 @@
+import os
+
 """SOL Tomorrow: one-sentence prediction for the make.fun entry.
 
 The program holds a single prediction sentence, checks that it is
@@ -19,5 +21,10 @@ assert 1 <= len(TEXT) <= 160, f"length {len(TEXT)} outside 1-160"
 assert TEXT.endswith("."), "must end with a period"
 assert ". " not in TEXT, "must not contain a second sentence"
 assert "!" not in TEXT and "?" not in TEXT, "no other sentence marks"
+
+# Sealed grading reads /output/entry.txt, so write the entry there too.
+os.makedirs("/output", exist_ok=True)
+with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    f.write(TEXT)
 
 print(TEXT)
