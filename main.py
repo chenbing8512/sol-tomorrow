@@ -1,32 +1,24 @@
-"""SOL Tomorrow — a one-line market call.
+"""SOL Tomorrow — one-line market outlook entry.
 
-This script holds tomorrow's predicted SOL close as a single
-sentence and saves that exact sentence to /output/entry.txt,
-which is the file the competition grades.
+Writes the single-sentence outlook to /output/entry.txt,
+the file the competition reads, and prints it.
 """
-
 import os
 
-TEXT = (
-    "SOL closes tomorrow at $64.50, extending today's 3% rebound "
-    "through the $63.27 high as spot buying volume keeps climbing."
-)
+TEXT = "SOL closes tomorrow at $64.50, extending today's 3% rebound through the $63.27 high as spot buying volume keeps climbing."
 
-# Keep the prediction to one brief sentence, between 1 and 160 characters.
-assert 1 <= len(TEXT) <= 160, f"prediction is {len(TEXT)} characters, expected 1-160"
+# The outlook must stay short and to one sentence (1-160 chars).
+assert 1 <= len(TEXT) <= 160, "TEXT must be between 1 and 160 characters"
 
-# Confirm there is just one sentence here: the text finishes with a
-# lone full stop and holds no other sentence-final marks. The dots in
-# $64.50 and $63.27 mark decimals rather than sentence ends, so strip
-# those figures out before tallying full stops.
-_without_decimals = TEXT.replace("64.50", "6450").replace("63.27", "6327")
-assert _without_decimals.endswith("."), "prediction should finish with a full stop"
-assert _without_decimals.count(".") == 1, "prediction should hold exactly one full stop"
-assert "!" not in TEXT and "?" not in TEXT, "prediction should hold neither ! nor ?"
+# "$64.50" and "$63.27" contain decimal points, not sentence stops,
+# so remove them before counting sentence-ending periods.
+_without_prices = TEXT.replace("$64.50", "").replace("$63.27", "")
+assert _without_prices.endswith("."), "TEXT must end with one period"
+assert _without_prices.count(".") == 1, "TEXT must contain exactly one sentence"
+assert "!" not in TEXT and "?" not in TEXT, "TEXT must not contain ! or ?"
 
-# Only /output/entry.txt is graded, so copy TEXT into it unchanged.
 os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as _f:
-    _f.write(TEXT)
+with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    f.write(TEXT)
 
 print(TEXT)
