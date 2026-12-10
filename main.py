@@ -1,7 +1,8 @@
-"""SOL Tomorrow entry.
+"""SOL Tomorrow — a one-line market call.
 
-Predicts tomorrow's SOL close and writes the one-sentence
-prediction to /output/entry.txt, as required by the contest.
+This script holds tomorrow's predicted SOL close as a single
+sentence and saves that exact sentence to /output/entry.txt,
+which is the file the competition grades.
 """
 
 import os
@@ -11,19 +12,19 @@ TEXT = (
     "through the $63.27 high as spot buying volume keeps climbing."
 )
 
-# The entry must be a single short sentence, 1-160 characters long.
-assert 1 <= len(TEXT) <= 160, f"entry length {len(TEXT)} out of range"
+# Keep the prediction to one brief sentence, between 1 and 160 characters.
+assert 1 <= len(TEXT) <= 160, f"prediction is {len(TEXT)} characters, expected 1-160"
 
-# Check it is exactly one sentence: it ends with a single period and
-# contains no other sentence-ending punctuation anywhere. The dots inside
-# $64.50 and $63.27 are decimal points, not sentence periods, so
-# remove those numbers before counting periods.
+# Confirm there is just one sentence here: the text finishes with a
+# lone full stop and holds no other sentence-final marks. The dots in
+# $64.50 and $63.27 mark decimals rather than sentence ends, so strip
+# those figures out before tallying full stops.
 _without_decimals = TEXT.replace("64.50", "6450").replace("63.27", "6327")
-assert _without_decimals.endswith("."), "entry must end with a period"
-assert _without_decimals.count(".") == 1, "entry must contain one period"
-assert "!" not in TEXT and "?" not in TEXT, "entry must have no ! or ?"
+assert _without_decimals.endswith("."), "prediction should finish with a full stop"
+assert _without_decimals.count(".") == 1, "prediction should hold exactly one full stop"
+assert "!" not in TEXT and "?" not in TEXT, "prediction should hold neither ! nor ?"
 
-# The contest only reads /output/entry.txt, so write TEXT there verbatim.
+# Only /output/entry.txt is graded, so copy TEXT into it unchanged.
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as _f:
     _f.write(TEXT)
