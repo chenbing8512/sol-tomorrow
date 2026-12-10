@@ -22,11 +22,11 @@ TEXT = (
 
 
 def main():
-    # Gate: one sentence, 1-160 characters. Note the level "$64.50" carries
-    # a decimal point, so a sentence is one trailing period with no
-    # period-space inside, not a raw count of "." characters.
+    # Gate: one sentence, 1-160 characters. Note the target "$64.50" carries
+    # a decimal point, so one sentence means a single trailing period with
+    # no period-space inside, not a raw count of "." characters.
     assert 1 <= len(TEXT) <= 160, "line must be 1-160 characters"
-    assert TEXT.endswith(".") and TEXT.count(". ") == 0, "line must be one sentence"
+    assert TEXT.endswith(".") and TEXT.count(". ") == 0, "line must be exactly one sentence"
     assert "$64.50" in TEXT, "line must name the exact level"
     assert TEXT.count("$64.50") == 1, "line must name the target level once"
     assert "volume" in TEXT, "line must name the catalyst"
